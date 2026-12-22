@@ -4,9 +4,9 @@ StreamersPoint connects Kick creators and brands. Explore sample campaigns, comp
 
 ![StreamersPoint](docs/preview.jpg)
 
-### Open the demo
+### [Open the interactive demo · Demoyu aç](https://egehncalnn.github.io/StreamersPoint/)
 
-[Download the interactive demo](https://raw.githubusercontent.com/egehncalnn/StreamersPoint/main/docs/index.html) and open the saved HTML file in a browser. You can also download the repository ZIP and open **docs/index.html**. Switch between English and Turkish. The preview uses fictional data and does not register accounts or transfer funds.
+[Download the demo HTML](https://raw.githubusercontent.com/egehncalnn/StreamersPoint/main/docs/index.html) and open the saved HTML file in a browser. You can also download the repository ZIP and open **docs/index.html**. Switch between English and Turkish. The preview uses fictional data and does not register accounts or transfer funds.
 
 ### Run the full app locally
 

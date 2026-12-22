@@ -1,0 +1,141 @@
+{
+  "name": "streamerspoint",
+  "services": {
+    "db": {
+      "image": "postgres:17-bookworm",
+      "environment": {
+        "POSTGRES_PASSWORD": "${SP_DB_OWNER:?Missing SP_DB_OWNER}",
+        "SP_DB_PASSWORD": "${SP_DB_PASSWORD:?Missing SP_DB_PASSWORD}"
+      },
+      "volumes": [
+        "database:/var/lib/postgresql/data",
+        "./deploy/init-db.sh:/docker-entrypoint-initdb.d/10-sp.sh:ro"
+      ],
+      "restart": "unless-stopped",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "pg_isready",
+          "-h",
+          "127.0.0.1",
+          "-U",
+          "streamerspoint",
+          "-d",
+          "streamerspoint"
+        ],
+        "interval": "10s",
+        "timeout": "6s",
+        "retries": 10,
+        "start_period": "30s"
+      },
+      "networks": [
+        "storage"
+      ]
+    },
+    "app": {
+      "build": ".",
+      "init": true,
+      "restart": "unless-stopped",
+      "depends_on": {
+        "db": {
+          "condition": "service_healthy"
+        }
+      },
+      "environment": {
+        "BETTER_AUTH_URL": "https://${SP_HOST:?Missing SP_HOST}",
+        "DATABASE_URL": "postgresql://streamerspoint:${SP_DB_PASSWORD:?Missing SP_DB_PASSWORD}@db:5432/streamerspoint",
+        "SP_FINANCE_FREEZE": "${SP_FINANCE_FREEZE:-1}",
+        "SP_PRIVATE_BETA": "1",
+        "BETTER_AUTH_SECRET": "${BETTER_AUTH_SECRET:?Missing BETTER_AUTH_SECRET}",
+        "SP_PILOT_EMAILS": "${SP_PILOT_EMAILS:?Missing SP_PILOT_EMAILS}",
+        "CONTACT_EMAIL": "${CONTACT_EMAIL:?Missing CONTACT_EMAIL}",
+        "MAIL_FROM": "${MAIL_FROM:?Missing MAIL_FROM}",
+        "SMTP_URL": "${SMTP_URL:?Missing SMTP_URL}",
+        "KICK_CLIENT_ID": "${KICK_CLIENT_ID:?Missing KICK_CLIENT_ID}",
+        "KICK_CLIENT_SECRET": "${KICK_CLIENT_SECRET:?Missing KICK_CLIENT_SECRET}"
+      },
+      "networks": [
+        "storage",
+        "front"
+      ],
+      "command": [
+        "sh",
+        "deploy/start.sh"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ],
+        "interval": "10s",
+        "timeout": "6s",
+        "retries": 10,
+        "start_period": "30s"
+      }
+    },
+    "backup": {
+      "image": "postgres:17-bookworm",
+      "restart": "unless-stopped",
+      "depends_on": {
+        "app": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "storage"
+      ],
+      "environment": {
+        "PGHOST": "db",
+        "PGUSER": "streamerspoint",
+        "PGDATABASE": "streamerspoint",
+        "PGPASSWORD": "${SP_DB_PASSWORD:?Missing SP_DB_PASSWORD}"
+      },
+      "volumes": [
+        "backups:/backups",
+        "./deploy/backup.sh:/backup.sh:ro"
+      ],
+      "entrypoint": [
+        "sh",
+        "/backup.sh"
+      ]
+    },
+    "proxy": {
+      "image": "caddy:2-alpine",
+      "restart": "unless-stopped",
+      "depends_on": {
+        "app": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "front"
+      ],
+      "environment": {
+        "SP_HOST": "${SP_HOST:?Missing SP_HOST}"
+      },
+      "ports": [
+        "80:80",
+        "443:443"
+      ],
+      "volumes": [
+        "./deploy/Caddyfile:/etc/caddy/Caddyfile:ro",
+        "certs:/data",
+        "config:/config"
+      ]
+    }
+  },
+  "networks": {
+    "storage": {
+      "internal": true
+    },
+    "front": {}
+  },
+  "volumes": {
+    "database": {},
+    "backups": {},
+    "certs": {},
+    "config": {}
+  }
+}

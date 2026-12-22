@@ -1,0 +1,103 @@
+.helpPage {
+  max-width: 1100px;
+  padding: 76px 0 100px;
+}
+.helpPage h1 {
+  font-size: clamp(39px, 5vw, 66px);
+  margin: 12px 0 46px;
+}
+.helpGrid {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: clamp(38px, 7vw, 90px);
+}
+.helpGrid aside {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+}
+.helpGrid nav {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+.helpGrid nav a,
+.helpGrid section a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 540;
+}
+.helpGrid nav a {
+  padding: 12px;
+  border-radius: 9px;
+  color: var(--muted);
+}
+.helpGrid nav a:hover,
+.helpGrid nav a:focus-visible {
+  background: var(--soft);
+  color: var(--txt);
+}
+.helpGrid svg {
+  width: 18px;
+  height: 18px;
+  color: var(--violet);
+  flex-shrink: 0;
+}
+.helpGrid section {
+  scroll-margin-top: 100px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.helpGrid section:first-child {
+  padding-top: 7px;
+}
+.helpGrid section h2 {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+.helpGrid section:target h2,
+.helpGrid section a {
+  color: var(--violet);
+}
+.helpGrid section p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 14px 0 20px;
+  overflow-wrap: anywhere;
+}
+.helpGrid section .row {
+  flex-wrap: wrap;
+  gap: 20px;
+}
+@media (max-width: 760px) {
+  .helpPage {
+    padding: 40px 0;
+  }
+  .helpPage h1 {
+    margin-bottom: 24px;
+  }
+  .helpGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .helpGrid aside {
+    position: static;
+    width: 100%;
+  }
+  .helpGrid nav {
+    display: none;
+  }
+  .helpGrid aside .sheet {
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .helpGrid section:first-child {
+    padding-top: 24px;
+  }
+}

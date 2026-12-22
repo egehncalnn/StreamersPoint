@@ -1,0 +1,229 @@
+.exchange,
+.exchange > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.exchange svg {
+  width: 17px;
+  height: 17px;
+}
+.exchange button.link,
+.marketTabs button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  padding: 0;
+}
+.marketTabs {
+  display: flex;
+  gap: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.marketTabs button {
+  color: var(--muted);
+  padding: 0 0 14px;
+  border-bottom: 2px solid transparent;
+}
+.marketTabs span {
+  margin-left: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.marketTabs [aria-pressed="true"] {
+  color: var(--txt);
+  border-color: var(--violet);
+}
+.marketGrid,
+.peopleTools {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.exchange label {
+  font-size: 13px;
+}
+.marketGrid label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  min-width: 0;
+}
+.marketGrid select,
+.marketGrid input,
+.peopleTools > * {
+  min-width: 0;
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+}
+.marketSearch {
+  position: relative;
+}
+.marketSearch svg {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+.marketSearch input {
+  padding-left: 42px;
+  width: 100%;
+}
+.exchange .sortBy {
+  width: auto;
+  font-size: 14px;
+  padding: 9px 12px;
+}
+.exchange .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.exchange input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--violet);
+}
+.listing {
+  scroll-margin-top: 100px;
+}
+.listing img,
+.monogram {
+  border-radius: 9px;
+  object-fit: cover;
+}
+.monogram {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--violet) 15%, transparent);
+  color: var(--violet);
+  width: 38px;
+  height: 38px;
+  font-weight: 700;
+}
+.fitMark,
+.verifiedMark,
+.marketFoot span {
+  color: var(--violet);
+  font-size: 14px;
+  font-weight: 600;
+}
+.listingTitle {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.listingTitle > * {
+  display: grid;
+  gap: 6px;
+}
+.listingTitle > div:last-child {
+  text-align: right;
+}
+.exchange h3,
+.listingTitle strong {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.listing p {
+  margin: 0;
+}
+.marketFoot,
+.candidate {
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  padding-top: 15px;
+}
+.marketFoot button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.peopleTools {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+.candidateList {
+  max-height: 300px;
+  overflow: auto;
+}
+.candidate {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 0;
+}
+.matrix {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.matrix table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  font-size: 14px;
+}
+.matrix th,
+.matrix td {
+  text-align: left;
+  padding: 16px;
+  min-width: 190px;
+  max-width: 340px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  white-space: normal;
+}
+.matrix th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--panel);
+  min-width: 120px;
+  color: var(--muted);
+}
+.matrix thead button {
+  display: block;
+  margin-top: 8px;
+}
+.matrix .spMatch {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+@media (max-width: 1150px) {
+  .marketGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .marketGrid,
+  .peopleTools,
+  .candidate {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .peopleTools input,
+  .candidate label {
+    grid-column: 1/-1;
+  }
+  .matrix th,
+  .matrix td {
+    padding: 10px;
+  }
+  .matrix th:first-child {
+    min-width: 88px;
+    max-width: 95px;
+    font-size: 12px;
+  }
+  .listingTitle > div:last-child {
+    text-align: left;
+  }
+  .exchange .sheet {
+    padding: 15px;
+  }
+  .marketTabs {
+    gap: 10px;
+  }
+}

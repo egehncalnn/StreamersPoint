@@ -1,0 +1,9 @@
+[Unit]
+Description=StreamersPoint encrypted database backup
+After=docker.service network-online.target
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/streamerspoint
+EnvironmentFile=/etc/streamerspoint/offsite.env
+PrivateTmp=true
+ExecStart=/bin/sh deploy/offsite.sh

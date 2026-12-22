@@ -1,0 +1,78 @@
+.spTiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.spTiles > div {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  background: var(--tint);
+  border-radius: 12px;
+}
+.spTiles strong {
+  font:
+    650 26px "Geist Variable",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.spOps .row {
+  flex-wrap: wrap;
+}
+.spOps .kickSeal[data-ok="false"] {
+  color: var(--bad);
+}
+@media (max-width: 720px) {
+  .spTiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.extraLanguage {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.extraLanguage select {
+  width: auto;
+  max-width: 100%;
+  padding: 10px 12px;
+}
+html:not([lang="tr"]) .trOnly {
+  display: none;
+}
+html:is([lang="es"], [lang="pt"], [lang="de"]) .storyIntro h1 {
+  font-size: clamp(33px, 5.4vw, 80px);
+}
+html:is([lang="es"], [lang="pt"], [lang="de"]) .storyIntro p {
+  max-width: min(90%, 440px);
+}
+
+.spLangPicker {
+  position: relative;
+  font-size: 13px;
+  white-space: nowrap;
+  display: grid;
+  align-items: center;
+  min-height: 34px;
+  cursor: pointer;
+}
+.spLangPicker:focus-within {
+  outline: 2px solid #9a79ff;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+.spLangPicker:hover {
+  color: var(--txt);
+}
+.spLangPicker select {
+  cursor: pointer;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  min-width: 0;
+}

@@ -1,0 +1,234 @@
+.console .proofBox {
+  background: var(--panel);
+  border-left: 3px solid var(--violet);
+}
+.proofBox h3,
+.composer h3 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+.proofBox svg {
+  color: var(--violet);
+}
+.companyFacts,
+.recap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+  margin: 0;
+}
+.companyFacts > div,
+.recap > div {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  min-width: 0;
+}
+.companyFacts dt,
+.recap dt,
+.budgetRail small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.companyFacts dd,
+.recap dd {
+  margin: 5px 0 0;
+  white-space: pre-wrap;
+  font-size: 15px;
+}
+.reviewNote {
+  padding: 15px;
+  background: var(--soft);
+  border-radius: 6px;
+  white-space: pre-wrap;
+}
+.composer {
+  scroll-margin-top: 20px;
+}
+.steps {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.steps button {
+  padding: 10px 0 16px;
+  font-size: 14px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  gap: 7px;
+}
+.steps button span {
+  border: 1px solid var(--line);
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+}
+.steps button span svg {
+  width: 14px;
+  color: var(--violet);
+}
+.steps [aria-current] {
+  border-color: var(--violet);
+  color: var(--txt);
+}
+.steps [aria-current] span {
+  background: var(--soft);
+  color: var(--violet);
+}
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(235px, 28%);
+  gap: 18px;
+  align-items: start;
+}
+.console .workbench > .sheet {
+  padding: 24px;
+  min-width: 0;
+  gap: 22px;
+}
+.console .workbench .budgetRail {
+  align-self: start;
+  position: sticky;
+  border: 1px solid var(--line);
+  top: 16px;
+  max-height: none;
+  gap: 14px;
+  background: linear-gradient(150deg, var(--soft), var(--panel) 55%);
+}
+.console .workbench p,
+.proofBox p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.console .workbench .error,
+.formGrid .error {
+  font-size: 13px;
+  color: var(--bad);
+}
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+.spanAll {
+  grid-column: 1/-1;
+}
+.formGrid input,
+.formGrid select,
+.formGrid textarea {
+  font-size: 15px;
+  font-weight: 410;
+}
+.formGrid [aria-invalid="true"] {
+  border-color: var(--bad);
+}
+.formGrid textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+.moneyLine {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+}
+.moneyLine b {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+  font-weight: 580;
+}
+.budgetRail progress {
+  accent-color: var(--violet);
+  height: 7px;
+  width: 100%;
+}
+.budgetRail b,
+.recap dd {
+  font-variant-numeric: tabular-nums;
+}
+.recap {
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.recap > div {
+  display: grid;
+  grid-template-columns: minmax(115px, 34%) 1fr;
+  gap: 15px;
+}
+.recap dd {
+  margin: 0;
+}
+.console .draftItem {
+  border-left: 3px solid var(--violet);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.draftItem small {
+  display: block;
+}
+.console .workbench .budgetRail .link {
+  font-size: 14px;
+}
+@media (max-width: 1140px) {
+  .workbench {
+    grid-template-columns: 1fr;
+  }
+  .console .workbench .budgetRail {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .budgetRail .moneyLine,
+  .budgetRail progress,
+  .budgetRail h3 {
+    grid-column: 1/-1;
+  }
+  .console .workbench .budgetRail > * {
+    display: block;
+  }
+}
+@media (max-width: 640px) {
+  .formGrid,
+  .companyFacts,
+  .recap > div,
+  .console .workbench .budgetRail {
+    grid-template-columns: 1fr;
+  }
+  .console .workbench > .sheet {
+    padding: 16px;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .steps button {
+    justify-content: flex-start;
+    padding: 8px 0;
+    white-space: normal;
+    text-align: left;
+    font-size: 13px;
+  }
+  .steps button span {
+    flex: none;
+  }
+  .recap > div {
+    gap: 5px;
+  }
+  .formGrid input,
+  .formGrid select,
+  .formGrid textarea {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+}

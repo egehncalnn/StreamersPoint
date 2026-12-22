@@ -1,0 +1,21 @@
+.archiveTable {
+  overflow: auto;
+  max-height: 410px;
+}
+.archiveTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+.archiveTable :is(th, td) {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.archiveTable th {
+  color: var(--muted);
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}

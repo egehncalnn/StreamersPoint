@@ -1,0 +1,13 @@
+node_modules
+.next
+.local
+.git
+.env*
+*.tsbuildinfo
+*.log
+
+*.exe
+*.cmd
+.github
+*.dump
+*.tgz

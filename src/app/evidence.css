@@ -1,0 +1,94 @@
+.evidence15 {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  background: var(--tint);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.kit .evidence15 {
+  margin-top: 16px;
+}
+.evidence15 .row {
+  flex-wrap: wrap;
+}
+.measureGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.measureGrid > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+.measureGrid strong {
+  font: 620 clamp(20px, 2vw, 30px)/1.1 "Geist Variable";
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.evidence15 small {
+  color: var(--muted);
+}
+.document .results15 {
+  width: 100%;
+  font-size: 13px;
+}
+.results15 td {
+  font-variant-numeric: tabular-nums;
+}
+@media screen and (max-width: 1100px) {
+  .measureGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .document .results15,
+  .document .results15 tbody {
+    display: block;
+    min-width: 0;
+  }
+  .results15 thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .results15 tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .document .results15 td {
+    display: block;
+    white-space: normal;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    font-size: 15px;
+  }
+  .results15 td:first-child,
+  .results15 td:last-child {
+    grid-column: 1/-1;
+    color: var(--violet);
+    font-weight: 650;
+  }
+  .results15 td:before {
+    display: block;
+    content: attr(data-label);
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+}
+@media print {
+  .evidence15,
+  .results15 tr {
+    break-inside: avoid;
+  }
+}

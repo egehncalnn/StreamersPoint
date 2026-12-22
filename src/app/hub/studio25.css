@@ -1,0 +1,450 @@
+.profile25.narrow {
+  max-width: 940px;
+}
+.profile25 .kit {
+  gap: 18px;
+}
+.profile25 .kickIdentity {
+  min-height: 200px;
+  background-color: #241749;
+}
+.wave25 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  fill: none;
+  stroke: #fff;
+  opacity: 0.15;
+  mask-image: linear-gradient(90deg, transparent 10%, black);
+}
+.profile25 .kickIdentity h2 {
+  font-size: clamp(27px, 4vw, 44px);
+  line-height: 1.08;
+  margin: 0 0 9px;
+  letter-spacing: -0.055em;
+}
+.profile25 .kickIdentity .eyebrow {
+  line-height: 1.55;
+  letter-spacing: 0.065em;
+}
+.profile25 .kit .row,
+.identity25,
+.identity25 > div,
+.tools25,
+.tools25 small,
+.actions25,
+.highlights25,
+.packages25 h3,
+.facts25,
+.facts25 span,
+.tags25,
+.listing .fitMark,
+.brand25 .row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.identity25,
+.tools25,
+.highlights25 {
+  justify-content: space-between;
+}
+.identity25 b,
+.tags25 span {
+  font-size: 13px;
+  font-weight: 550;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--violet);
+}
+.identity25 b[data-ready="true"] i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #25c782;
+  margin-right: 7px;
+}
+.identity25 span,
+.bio25,
+.highlights25 p,
+.facts25,
+.op25 small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.profile25 .bio25,
+.profile25 .highlights25 p {
+  margin: 0;
+}
+.tools25 {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.tools25 small svg,
+.packages25 svg,
+.op25 span,
+.budget25 svg,
+.tasks25 svg:first-child {
+  color: var(--violet);
+}
+.profile25 [id^="offer-"] {
+  scroll-margin-top: 96px;
+}
+.profile25 .stats25 {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.profile25 .stats25 > * {
+  margin: 0;
+}
+.profile25 .highlights25 b {
+  order: -1;
+  font-size: 16px;
+}
+.profile25 .packages25 h3 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+.profile25 .packages25 > div {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.packages25 > div:last-child {
+  padding-bottom: 0;
+}
+.profile25 .packages25 strong {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+.brand25 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  gap: 14px;
+}
+.tasks25,
+.board25 {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.board25 {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.tasks25 a {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px 8px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.tasks25 span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tasks25 strong,
+.budget25 > strong {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.tasks25 svg:last-child {
+  justify-self: end;
+  color: var(--muted);
+}
+.tasks25 a:hover,
+.exchange article.listing:has(button[aria-expanded="true"]) {
+  border-color: var(--violet);
+}
+.board25 .sheet {
+  padding: 20px;
+  min-width: 0;
+}
+.budget25 > strong {
+  display: block;
+  margin: 16px 0;
+}
+.track25 {
+  height: 9px;
+  border-radius: 10px;
+  display: flex;
+  background: var(--line);
+  overflow: hidden;
+}
+.track25 i:first-child,
+.budget25 dl div:first-child dt:before {
+  background: #8862f6;
+}
+.track25 i:nth-child(2),
+.budget25 dl div:nth-child(2) dt:before {
+  background: #e7a441;
+}
+.budget25 dl {
+  margin: 16px 0 0;
+  display: grid;
+  gap: 11px;
+  font-size: 13px;
+}
+.budget25 dl div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.budget25 dt {
+  color: var(--muted);
+}
+.budget25 dt:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+  margin-right: 8px;
+}
+.budget25 dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pipeline25 {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pipeline25 > .row:last-child {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.pipeline25 > .row:last-child a,
+.op25 span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 550;
+}
+.pipeline25 p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.op25 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.op25 small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.op25:hover strong,
+.pipeline25 a:hover {
+  color: var(--violet);
+}
+.exchange .listing {
+  padding: clamp(16px, 2.3vw, 26px);
+  gap: 16px;
+  background: linear-gradient(
+    115deg,
+    var(--panel) 60%,
+    color-mix(in srgb, var(--panel), var(--violet) 5%)
+  );
+}
+.listing .listingTitle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 15px;
+}
+.listing .listingTitle h3 {
+  font-size: clamp(20px, 2.1vw, 28px);
+  line-height: 1.13;
+}
+.listing .fee25 strong {
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+.listing .fitMark {
+  font-size: 13px;
+}
+.listing meter {
+  width: 64px;
+  height: 7px;
+  border: 0;
+  background: var(--line);
+  border-radius: 6px;
+}
+.listing meter::-webkit-meter-bar {
+  height: 7px;
+  border: 0;
+  background: var(--line);
+}
+.listing meter::-webkit-meter-optimum-value {
+  background: var(--violet);
+  border-radius: 6px;
+}
+.listing meter::-moz-meter-bar {
+  background: var(--violet);
+}
+.tags25 {
+  gap: 6px;
+  margin-top: 6px;
+}
+.tags25 span {
+  font-size: 12px;
+  padding: 5px 9px;
+}
+.tags25 span:nth-child(n + 3) {
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.facts25 {
+  gap: 10px 22px;
+  font-size: 13px;
+}
+.facts25 span {
+  gap: 6px;
+}
+.facts25 time {
+  font-weight: 550;
+  color: var(--txt);
+}
+.exchange .marketFoot .ok25 {
+  color: var(--txt);
+  font-size: 13px;
+}
+.ok25 svg {
+  color: #23b87f;
+}
+.exchange .listing > .row,
+.exchange .listing > .row > .row {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.listing > .row > b,
+.listing > .row > .row > b {
+  max-width: 100%;
+}
+@media (max-width: 1100px) {
+  .board25 {
+    grid-template-columns: 1fr;
+  }
+  .tasks25 a {
+    padding: 14px;
+  }
+}
+@media (max-width: 650px) {
+  .profile25 .kit {
+    gap: 14px;
+  }
+  .profile25 .kickIdentity {
+    min-height: 150px;
+    padding: 18px;
+    gap: 12px;
+  }
+  .profile25 .tools25 small {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .profile25 .actions25 {
+    width: 100%;
+  }
+  .profile25 .actions25 .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .tasks25 {
+    gap: 6px;
+  }
+  .tasks25 a {
+    padding: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: 12px;
+  }
+  .tasks25 a span {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .tasks25 a svg:last-child {
+    display: none;
+  }
+  .tasks25 strong {
+    font-size: 22px;
+    margin-top: auto;
+  }
+  .board25 .sheet {
+    padding: 16px;
+  }
+  .pipeline25 {
+    order: -1;
+  }
+  .listing .listingTitle {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .listing .listingTitle .fee25 {
+    display: flex;
+    text-align: left;
+    gap: 8px;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+  .listing .fee25 strong {
+    font-size: 23px;
+  }
+  .listing .fitMark meter {
+    display: none;
+  }
+  .exchange .listing > .marketFoot {
+    gap: 10px;
+  }
+  .exchange .listing > .marketFoot button {
+    min-height: 42px;
+  }
+  .facts25 {
+    gap: 10px 14px;
+  }
+  .facts25 span:first-child {
+    width: 100%;
+  }
+}
+.profile25 .proof25 {
+  display: grid;
+  gap: 10px;
+}
+@media print {
+  .actions25,
+  .identity25 .btn {
+    display: none !important;
+  }
+  .profile25 .kit {
+    gap: 9px;
+  }
+  .profile25 .kickIdentity {
+    min-height: 100px;
+  }
+  .profile25 .sheet {
+    break-inside: avoid;
+  }
+}

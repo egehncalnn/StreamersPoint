@@ -1,0 +1,44 @@
+.rhythm h3 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+.rhythm .link,
+.rhythm summary {
+  font-size: 14px;
+  color: var(--violet);
+}
+.weeks {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 7px;
+}
+.weeks > div {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+  border-top: 3px solid var(--line);
+  padding: 12px 2px;
+  border-radius: 3px;
+  background: var(--base);
+}
+.weeks > .observed {
+  background: var(--tint);
+  border-color: var(--violet);
+}
+.weeks small {
+  font-size: 12px;
+}
+.tierLine {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.rhythm details p {
+  margin-top: 16px;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .weeks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

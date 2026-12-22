@@ -1,0 +1,235 @@
+.auth28.auth {
+  background: var(--base);
+  padding-block: clamp(40px, 6vw, 94px);
+}
+.auth28 .introCopy h1 {
+  font-size: clamp(38px, 4.15vw, 61px);
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.auth28 .introCopy p {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 42ch;
+}
+.auth28 .panel {
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: 14px;
+  box-shadow: none;
+  min-width: 0;
+  gap: 16px;
+}
+.auth28 .panel h2 {
+  letter-spacing: -0.04em;
+  font-size: clamp(24px, 2.25vw, 30px);
+  font-weight: 600;
+}
+.auth28 label {
+  font-weight: 550;
+}
+.auth28 :is(input, select) {
+  min-height: 46px;
+  background: var(--base);
+  font-size: 16px;
+}
+.auth28 .btn.primary,
+.launch28 .btn {
+  min-height: 48px;
+  border-radius: 8px;
+}
+.steps28,
+.launch28 ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+}
+.steps28 {
+  margin-top: 25px;
+}
+.steps28 li,
+.launch28 li,
+.channel28,
+.length28 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.steps28 li {
+  font-size: 15px;
+  min-height: 44px;
+  position: relative;
+}
+.steps28 li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 36px;
+  height: 16px;
+  width: 1px;
+  background: var(--line);
+}
+.steps28 li span,
+.launch28 li span,
+.launch28 li svg {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  flex: none;
+}
+.steps28 [aria-current] span,
+.launch28 [aria-current] span {
+  background: var(--txt);
+  color: var(--base);
+}
+.passGroup28 {
+  display: grid;
+  gap: 7px;
+}
+.pass28 {
+  display: block;
+  position: relative;
+}
+.pass28 input {
+  width: 100%;
+  padding-right: 48px;
+}
+.pass28 button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  color: var(--muted);
+  background: none;
+}
+.length28,
+.legal28 {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.legal28 a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.length28[data-met="true"] {
+  color: var(--violet);
+}
+.address28,
+.launch28 {
+  overflow-wrap: anywhere;
+}
+.launch28 {
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 14px;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.launch28 h2 {
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 570;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+.launch28 .row {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.launch28 .link {
+  font-size: 14px;
+}
+.channel28 {
+  font-weight: 600;
+  font-size: 15px;
+}
+.launch28 ol {
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--line);
+  padding-block: 17px;
+  gap: 10px;
+}
+.launch28 li {
+  font-size: 14px;
+  font-weight: 520;
+  gap: 8px;
+}
+.launch28 li svg {
+  background: var(--tint);
+  color: var(--violet);
+  border: none;
+  padding: 5px;
+}
+.launch28 p,
+.note28 {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.launch28 .connect28 {
+  background: #53fc18;
+  border: 0;
+  color: #0a1909;
+  font-weight: 640;
+}
+.launch28 .connect28:hover {
+  background: #8eff62;
+  color: #071307;
+}
+.extra28 {
+  border-block: 1px solid var(--line);
+  padding-block: 16px;
+}
+.extra28 summary {
+  font-weight: 550;
+  cursor: pointer;
+}
+.extra28 .two {
+  margin-top: 18px;
+}
+@media (max-width: 850px) {
+  .auth28 .introCopy h1 {
+    font-size: 30px;
+  }
+  .auth28 .introCopy .steps28 {
+    display: none;
+  }
+  .auth28.auth {
+    padding-block: 25px;
+  }
+  .auth28 .introCopy a {
+    font-size: 14px;
+  }
+  .auth28 .panel {
+    gap: 14px;
+  }
+}
+@media (max-width: 560px) {
+  .launch28 li {
+    font-size: 12px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .launch28 .btn {
+    width: 100%;
+  }
+  .launch28 .row {
+    gap: 10px;
+  }
+  .auth28 .panel {
+    padding: 17px;
+  }
+  .auth28 .introCopy h1 {
+    font-size: 27px;
+  }
+  .launch28 {
+    gap: 15px;
+  }
+}

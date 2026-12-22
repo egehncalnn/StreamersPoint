@@ -1,0 +1,106 @@
+.agreement,
+.agreement > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 100px;
+}
+.agreement h3,
+.contractList h3 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.agreement p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.testBanner {
+  border-left: 3px solid var(--violet);
+  padding: 12px 16px;
+  background: var(--panel);
+  font-size: 14px;
+}
+.feeSplit,
+.contractSteps {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+}
+.feeSplit > div {
+  flex: 1 1 100px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.feeSplit dt,
+.contractSteps {
+  font-size: 13px;
+  color: var(--muted);
+}
+.feeSplit dd {
+  margin: 5px 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.feeSplit > div:last-child dd,
+.contractSteps .done {
+  color: var(--violet);
+}
+.contractSteps {
+  list-style: none;
+  gap: 5px;
+}
+.contractSteps li {
+  flex: 1 1 90px;
+  border-top: 3px solid var(--line);
+  padding: 9px 0;
+}
+.contractSteps .done {
+  border-color: currentColor;
+}
+.activityLog > div {
+  border-left: 2px solid var(--line);
+  padding: 8px 14px 16px;
+  font-size: 14px;
+}
+.activityLog > div:first-child {
+  border-color: var(--violet);
+}
+.activityLog small {
+  display: block;
+  margin: 6px 0;
+}
+.agreement details summary {
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.agreement .check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.agreement .check input {
+  width: auto;
+}
+.termsBox .feeSplit dd {
+  font-size: 15px;
+}
+.termsBox .feeSplit > div {
+  flex-basis: 72px;
+}
+@media (max-width: 680px) {
+  .agreement .sheet,
+  .contractList .sheet {
+    padding: 15px;
+  }
+  .agreement .recap {
+    grid-template-columns: 1fr;
+  }
+  .agreement .btn {
+    white-space: normal;
+  }
+}

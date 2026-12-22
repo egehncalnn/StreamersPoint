@@ -1,0 +1,245 @@
+.lab {
+  padding: 52px 0 84px;
+}
+.labTitle,
+.lab h2,
+.lab label span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.labTitle {
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.lab strong,
+.lab label b,
+.labDetail svg,
+.lab h2 svg {
+  color: var(--violet);
+}
+.lab strong {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+.lab h1 {
+  font: 650 clamp(30px, 3.6vw, 54px)/1.06 "Geist Variable";
+  letter-spacing: -0.05em;
+  margin: 12px 0;
+}
+.lab p,
+.lab small {
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+.lab small {
+  display: block;
+  font-size: 12px;
+}
+.labGrid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.2fr 1fr;
+  gap: 16px;
+}
+.labGrid section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(16px, 1.65vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.lab h2,
+.lab h3 {
+  justify-content: flex-start;
+  font-size: 18px;
+  margin: 0;
+  letter-spacing: -0.035em;
+}
+.lab h3 svg {
+  vertical-align: middle;
+}
+.labSwitch {
+  display: flex;
+  background: var(--base);
+  padding: 4px;
+  border-radius: 12px;
+}
+.labSwitch button {
+  flex: 1;
+  min-height: 36px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+.labSwitch button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--violet);
+  font-weight: 650;
+}
+.lab label {
+  font-size: 14px;
+}
+.lab input[type="range"] {
+  padding: 0;
+  height: 24px;
+  accent-color: var(--cta);
+  cursor: pointer;
+  width: 100%;
+}
+.candidate {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 12px;
+  min-height: 86px;
+}
+.candidate > span {
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 14px;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 40px;
+  aspect-ratio: 1;
+  flex: none;
+}
+.candidate div:last-child {
+  margin-left: auto;
+  color: var(--violet);
+  text-align: right;
+  max-width: 30%;
+}
+.candidate[aria-pressed="true"] {
+  border-color: var(--violet);
+  background: var(--tint);
+}
+.lab .labDetail {
+  background: linear-gradient(165deg, var(--soft), var(--panel) 55%);
+}
+.labDetail h2 {
+  font-size: 25px;
+}
+.labDetail .btn {
+  margin-top: auto;
+  justify-content: center;
+}
+.lab .labAlert {
+  color: var(--bad);
+}
+.graph {
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+}
+.graph > div {
+  height: 95px;
+  display: flex;
+  gap: 3%;
+  align-items: end;
+}
+.graph span {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(var(--violet), var(--tint));
+  font-size: 11px;
+  text-align: center;
+  border-radius: 5px 5px 0 0;
+  line-height: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+.graph span::before {
+  content: attr(data-n);
+  color: var(--txt);
+  position: absolute;
+  top: -11px;
+}
+@media (max-width: 1100px) {
+  .labGrid {
+    grid-template-columns: 1fr 1.25fr;
+  }
+  .labDetail {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 750px) {
+  .labGrid {
+    grid-template-columns: 1fr;
+  }
+  .lab {
+    padding: 26px 0;
+  }
+  .candidate {
+    padding: 9px;
+    gap: 7px;
+  }
+  .candidate > span {
+    width: 31px;
+    font-size: 12px;
+  }
+  .labTitle {
+    margin-bottom: 18px;
+  }
+  .lab h2 {
+    font-size: 17px;
+  }
+  .labSwitch button {
+    min-height: 42px;
+  }
+}
+
+.demoRole {
+  display: flex;
+  gap: 8px;
+  padding-top: 24px;
+}
+.demoRole a {
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+.demoRole a[aria-current="page"] {
+  color: var(--violet);
+  background: var(--soft);
+  border-color: var(--violet);
+}
+.demoRole + .lab {
+  padding-top: 28px;
+}
+.briefFacts {
+  display: grid;
+  gap: 12px;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+}
+.briefFacts span {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  color: var(--muted);
+}
+.briefFacts b {
+  color: var(--txt);
+  font-variant-numeric: tabular-nums;
+}
+.creatorLab .candidate > div:first-child {
+  min-width: 0;
+}
+.creatorLab .candidate div:empty {
+  display: none;
+}
+@media (max-width: 440px) {
+  .demoRole a {
+    padding: 10px 11px;
+    font-size: 13px;
+  }
+}

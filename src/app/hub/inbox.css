@@ -1,0 +1,180 @@
+.dealDesk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(270px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.dealDesk > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.conversation .chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 235px;
+  max-height: 440px;
+  gap: 8px;
+  padding: 16px 3px;
+  overscroll-behavior: contain;
+}
+.conversation .chat > div {
+  margin-block: 0;
+  border-radius: 13px 13px 13px 3px;
+  min-width: 0;
+  flex: none;
+}
+.conversation .chat .mine {
+  background: color-mix(in srgb, var(--violet) 16%, var(--panel));
+  border-radius: 13px 13px 3px 13px;
+}
+.conversation .chat p,
+.latestOffer p,
+.termsBox details p {
+  color: var(--txt);
+  font-size: 14px;
+  white-space: pre-wrap;
+  margin: 0 0 6px;
+  line-height: 1.55;
+}
+.conversation .chat small,
+.conversation .chat span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+.conversation .chat span,
+.latestOffer small:first-of-type,
+.fresh > svg {
+  color: var(--violet);
+}
+.conversation .chat svg {
+  width: 16px;
+  height: 16px;
+}
+.composeBar {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+}
+.composeBar textarea {
+  width: 100%;
+  min-height: 72px;
+  font: inherit;
+  font-size: 14px;
+}
+.attachFile {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 6px 0;
+}
+.attachFile input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.attachFile:focus-within {
+  outline: 1px solid var(--violet);
+}
+.latestOffer strong {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+.latestOffer p {
+  margin-top: 9px;
+}
+.termsBox details,
+.termsBox form.stack {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.termsBox summary {
+  cursor: pointer;
+  font-size: 14px;
+}
+.termsBox form.stack .primary {
+  width: 100%;
+}
+.alertTabs button[aria-pressed="true"] {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+.alertLine {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.alertLine:last-child {
+  border: none;
+}
+.alertLine p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+.alertLine:not(.fresh) b {
+  color: var(--muted);
+  font-weight: 500;
+}
+.alertLine.fresh b:after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--violet);
+  margin-left: 10px;
+  border-radius: 50%;
+}
+.newCount {
+  background: var(--violet);
+  color: var(--base);
+  font-size: 12px;
+  margin-left: 9px;
+  border-radius: 20px;
+  padding: 3px 8px;
+}
+.threadRow > span {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.threadRow .excerpt {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: min(46vw, 530px);
+  margin: 7px 0;
+}
+@media (max-width: 1080px) {
+  .dealDesk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .alertLine {
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+  .alertLine > .row {
+    grid-column: 2;
+  }
+  .dealDesk .sheet,
+  .alerts.sheet {
+    padding: 14px;
+  }
+  .threadRow .excerpt {
+    max-width: 70vw;
+  }
+  .conversation .chat {
+    max-height: 320px;
+  }
+}

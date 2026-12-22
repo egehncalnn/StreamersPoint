@@ -1,0 +1,68 @@
+name: Check StreamersPoint
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run setup
+      - run: npm test
+      - run: npm run check
+      - run: npm run build
+      - run: npm run test:network
+      - run: npm run test:mail
+      - name: Check container configuration in isolation
+        run: |
+          for script in deploy/*.sh; do sh -n "$script"; done
+          node scripts/server.mjs init
+          sed -i 's/^SP_HOST=$/SP_HOST=beta.example.test/;s/=$/=ci-only/' .env.server
+          docker compose --env-file .env.server -f compose.json config -q
+          docker compose --env-file .env.server -f compose.json run --rm --no-deps proxy caddy validate --config /etc/caddy/Caddyfile
+          docker compose --env-file .env.server -f compose.json up -d --wait db
+          docker compose --env-file .env.server -f compose.json run --rm --no-deps --entrypoint sh backup /backup.sh once
+          docker compose --env-file .env.server -f compose.json build app
+          docker compose --env-file .env.server -f compose.json run --rm --no-deps app npm run setup
+          docker compose --env-file .env.server -f compose.json run --rm --no-deps --entrypoint sh backup -ec 'pg_dump -Fc -f /tmp/ci.dump; pg_restore --list /tmp/ci.dump >/dev/null'
+          docker compose --env-file .env.server -f compose.json down
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci_ephemeral_only
+          POSTGRES_DB: sp_check
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sp_check"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Migrate twice and restore an isolated copy
+        env:
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+          PGUSER: postgres
+          PGHOST: 127.0.0.1
+          PGPASSWORD: ci_ephemeral_only
+        run: |
+          export DATABASE_URL="postgres://postgres:$PGPASSWORD@$PGHOST:$PGPORT/sp_check"
+          npm run setup
+          npm run setup
+          database=$(docker ps --filter ancestor=postgres:17 --format '{{.ID}}')
+          docker exec "$database" pg_dump -U postgres -Fc sp_check > "$RUNNER_TEMP/sp.dump"
+          docker exec "$database" createdb -U postgres sp_restore
+          docker exec -i "$database" pg_restore -U postgres -e -d sp_restore < "$RUNNER_TEMP/sp.dump"
+          docker exec "$database" psql -U postgres -v ON_ERROR_STOP=1 -d sp_restore -c 'select refunded from payments limit 0; select * from promo_counts limit 0; select * from brand_feedback limit 0; select * from mail_locales limit 0; select * from service_events limit 0;'

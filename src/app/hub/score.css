@@ -1,0 +1,76 @@
+.spRating {
+  background: linear-gradient(120deg, var(--soft), var(--panel) 72%);
+}
+.spRating h3 {
+  margin: 6px 0 0;
+}
+.spDial,
+.spDial b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 84px;
+  height: 84px;
+}
+.spDial b {
+  background: var(--panel);
+  width: 72px;
+  height: 72px;
+  font-size: 15px;
+}
+.spStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.spStats > div {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+}
+.spStats progress {
+  width: 100%;
+  height: 7px;
+  accent-color: var(--violet);
+}
+.spPart {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.spRating summary {
+  cursor: pointer;
+  color: var(--violet);
+}
+.spMatch {
+  border-left: 3px solid var(--violet);
+  padding: 14px 16px;
+  background: var(--tint);
+  border-radius: 0 12px 12px 0;
+  display: grid;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.spMatch small {
+  line-height: 1.6;
+}
+.spMatch strong {
+  color: var(--violet);
+}
+.spRating .row,
+.spMatch .row {
+  flex-wrap: wrap;
+}
+
+.spMatch meter {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--violet);
+}
+.spMatch meter::-webkit-meter-optimum-value {
+  background: var(--violet);
+}
+.spMatch meter::-webkit-meter-bar {
+  background: var(--line);
+  border: none;
+}

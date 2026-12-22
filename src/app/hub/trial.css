@@ -1,0 +1,69 @@
+.trial17 progress {
+  width: 100%;
+  height: 9px;
+  accent-color: var(--cta);
+}
+.trialButtons,
+.trialBar {
+  display: flex;
+  gap: 8px;
+}
+.trialButtons .btn {
+  flex: 1;
+  justify-content: center;
+  border: 1px solid var(--line);
+  min-height: 44px;
+}
+.trialButtons .btn[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--violet);
+  color: var(--violet);
+}
+.trial17 .sheet b svg {
+  color: var(--violet);
+}
+.trial17 [role="status"] {
+  position: sticky;
+  bottom: 18px;
+  background: var(--panel);
+  box-shadow: 0 6px 30px #0003;
+}
+.trialBar {
+  gap: 0;
+  margin: 10px 0 5px;
+  border-radius: 7px;
+  height: 9px;
+  overflow: hidden;
+}
+.trialBar i:first-child {
+  background: var(--cta);
+}
+.trialBar i:nth-child(2) {
+  background: #dba33d;
+}
+.trialBar i:last-child {
+  background: var(--bad);
+}
+.trialStat {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.trialStat div:last-child {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.trial17 .btn:disabled {
+  opacity: 0.65;
+}
+@media (max-width: 630px) {
+  .trialButtons .btn {
+    padding: 8px 3px;
+    font-size: 13px;
+  }
+  .trial17 .sheet {
+    padding: 15px;
+  }
+  .trialButtons {
+    gap: 5px;
+  }
+}

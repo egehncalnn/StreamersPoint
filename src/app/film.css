@@ -1,0 +1,354 @@
+.story {
+  position: relative;
+  height: 420svh;
+  margin-top: -75px;
+  background: #090817;
+  color: #faf9ff;
+}
+.storyScreen {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 70% 40%, #3c255c, #080815);
+}
+.storyScreen canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.storyScreen:after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    #0605175e,
+    transparent 19%,
+    transparent 77%,
+    #080614c2
+  );
+}
+.storyIntro {
+  position: absolute;
+  inset: 8% 0 0;
+  height: fit-content;
+  margin: auto;
+  pointer-events: none;
+}
+.storyIntro a {
+  pointer-events: auto;
+}
+.filmTag {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.2em;
+  color: #dbccff;
+}
+.filmTag i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c6a7ff;
+  box-shadow: 0 0 12px #b580ff;
+}
+.filmTag span {
+  height: 12px;
+  width: 1px;
+  background: #e0d2ff60;
+}
+.storyIntro h1 {
+  font:
+    650 clamp(50px, min(6.35vw, 10svh), 102px)/0.99 "Geist Variable",
+    sans-serif;
+  margin: 24px 0 22px;
+  letter-spacing: -0.07em;
+}
+.storyIntro h1 em {
+  font-style: normal;
+  color: #c5a7ff;
+  background: linear-gradient(98deg, #e5dcff, #bc8cff 60%, #e4abf9);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.storyIntro p {
+  color: #d5cedf;
+  font-size: clamp(16px, 1.25vw, 20px);
+  max-width: min(38vw, 460px);
+  line-height: 1.6;
+  letter-spacing: -0.014em;
+}
+.filmActions,
+.filmActions a,
+.filmNav,
+.filmNav a,
+.filmStep,
+.storyEnd {
+  display: flex;
+  align-items: center;
+}
+.filmActions {
+  gap: 27px;
+  margin-top: 30px;
+}
+.filmActions a {
+  font-weight: 550;
+  gap: 7px;
+}
+.filmActions a:hover,
+.filmNav a:hover {
+  color: #d6baff;
+}
+.story .primary.btn {
+  background: #8155f5;
+  border: 1px solid #c4aafe55;
+  color: white;
+  padding-inline: 22px;
+  border-radius: 10px;
+}
+.story .primary.btn:hover {
+  background: #6842d4;
+  color: white;
+}
+.filmNav {
+  position: absolute;
+  bottom: 4%;
+  inset-inline: 0;
+  gap: 28px;
+  color: #f5edff;
+  font-size: 13px;
+  letter-spacing: 0.005em;
+}
+.filmTrack {
+  flex: 1;
+  height: 2px;
+  background: #e6d6ff35;
+  border-radius: 2px;
+}
+.filmTrack i {
+  display: block;
+  background: #c5a5ff;
+  box-shadow: 0 0 10px #ab7eff;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.filmNav a,
+.filmStep {
+  gap: 8px;
+  min-height: 40px;
+}
+.filmStep svg {
+  color: #d1b3ff;
+}
+.filmStep span,
+.story .filmReplay,
+.story[data-part="2"] .filmSkip {
+  display: none;
+}
+.story[data-part="0"] .filmStep span:nth-of-type(1),
+.story[data-part="1"] .filmStep span:nth-of-type(2),
+.story[data-part="2"] .filmStep span:nth-of-type(3),
+.story[data-part="2"] .filmReplay {
+  display: flex;
+}
+.storyEnd {
+  opacity: 0;
+  position: absolute;
+  bottom: 12%;
+  width: 100%;
+  flex-direction: column;
+  text-align: center;
+  padding: 32px 0 0;
+  background: linear-gradient(transparent, #080716a8 45%, #08071630);
+}
+.storyEnd h2 {
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.065em;
+  margin: 8px 0 17px;
+  color: #fff;
+}
+.storyEnd .filmTag {
+  font-size: 11px;
+}
+.storyEnd .primary.btn {
+  min-height: 42px;
+  font-size: 14px;
+}
+.story .btn:focus-visible,
+.story a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+@media (max-aspect-ratio: 19/20) {
+  .storyIntro {
+    inset: auto 0 12%;
+    text-align: center;
+  }
+  .storyIntro h1 {
+    margin: 12px 0;
+    font-size: clamp(36px, min(11.6vw, 6.7svh), 72px);
+  }
+  .storyIntro p {
+    max-width: 410px;
+    font-size: clamp(14px, 1.87svh, 17px);
+    line-height: 1.45;
+    margin-inline: auto;
+  }
+  .filmTag,
+  .filmActions {
+    justify-content: center;
+  }
+  .filmTag {
+    font-size: 10px;
+  }
+  .filmActions {
+    margin-top: 19px;
+    gap: 17px;
+    font-size: 14px;
+  }
+  .story .primary.btn {
+    min-height: 44px;
+    padding-inline: 14px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .filmNav {
+    bottom: 2%;
+    gap: 14px;
+    font-size: 12px;
+  }
+  .storyEnd {
+    bottom: 13%;
+  }
+}
+@media (max-height: 665px) and (max-aspect-ratio: 19/20) {
+  .storyIntro p,
+  .storyIntro .filmTag {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .filmActions,
+  .story .primary.btn {
+    font-size: 12px;
+  }
+  .filmActions {
+    gap: 10px;
+  }
+  .story .primary.btn {
+    padding-inline: 10px;
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 19/20) {
+  .storyIntro h1 {
+    font-size: 9svh;
+    margin: 8px 0;
+  }
+  .storyIntro p,
+  .storyIntro .filmTag,
+  .storyEnd .filmTag {
+    display: none;
+  }
+  .filmActions {
+    margin-top: 15px;
+    font-size: 13px;
+    gap: 12px;
+  }
+  .story .primary.btn {
+    min-height: 37px;
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .filmNav {
+    bottom: 1%;
+  }
+  .storyEnd h2 {
+    font-size: 28px;
+    margin: 5px;
+  }
+  .storyIntro {
+    top: 16%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story {
+    height: 100svh;
+  }
+  .storyScreen {
+    position: relative;
+  }
+  .filmStep,
+  .filmTrack,
+  .storyEnd {
+    display: none;
+  }
+  .filmNav {
+    justify-content: center;
+  }
+}
+@media print {
+  .story {
+    display: none;
+  }
+}
+
+.story .filmPlay {
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  justify-content: center;
+  padding: 0;
+  background: #0b071b70;
+  color: #fff;
+  border: 1px solid #eee3ff6b;
+}
+.story .filmPlay:hover {
+  background: #7343da;
+}
+.filmPlay[aria-pressed="false"] svg + svg,
+.filmPlay[aria-pressed="true"] svg:first-child {
+  display: none;
+}
+@media (max-width: 700px) {
+  .story {
+    margin-top: -65px;
+  }
+}
+@media (max-width: 380px) {
+  .filmStep svg {
+    display: none;
+  }
+  .filmNav {
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story .filmPlay {
+    display: none;
+  }
+}
+@media (max-height: 720px) {
+  .storyEnd h2 {
+    font-size: clamp(30px, 6svh, 46px);
+    margin: 6px 0 9px;
+  }
+  .storyEnd .primary.btn {
+    min-height: 36px;
+  }
+  .storyEnd {
+    bottom: 11%;
+  }
+}

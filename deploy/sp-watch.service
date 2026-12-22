@@ -1,0 +1,10 @@
+[Unit]
+Description=StreamersPoint independent health check
+After=network-online.target
+[Service]
+User=spwatch
+WorkingDirectory=/opt/streamerspoint
+Type=oneshot
+NoNewPrivileges=true
+ExecStart=/usr/bin/node scripts/watch.mjs
+TimeoutStartSec=55s

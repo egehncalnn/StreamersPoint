@@ -1,0 +1,122 @@
+.siteFoot {
+  background: var(--base);
+  font-size: 14px;
+  font-weight: 450;
+}
+.footColumns {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr 1.08fr 1.12fr;
+  gap: clamp(22px, 4vw, 72px);
+  padding: 64px 0 52px;
+}
+.footColumns > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.footBrand p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.62;
+  max-width: 31ch;
+  margin: 15px 0 0;
+  letter-spacing: -0.012em;
+}
+.footColumns nav {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+}
+.footColumns h2 {
+  font: inherit;
+  color: var(--txt);
+  font-size: 15px;
+  font-weight: 620;
+  letter-spacing: -0.018em;
+  margin: 9px 0 11px;
+}
+.footColumns nav a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 32px;
+  line-height: 1.4;
+  padding: 4px 0;
+  max-width: 100%;
+}
+.footColumns nav a:hover {
+  color: var(--txt);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footTicket {
+  color: var(--txt);
+  font-weight: 550;
+  margin-top: 5px;
+}
+.footTicket svg {
+  flex: none;
+  color: var(--violet);
+}
+.footBase,
+.footBase > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footBase {
+  border-top: 1px solid var(--line);
+  padding: 19px 0 26px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.footBase .extraLanguage {
+  padding: 0;
+  margin: 0;
+}
+.footBase select {
+  font-size: 13px;
+  background: var(--base);
+  border: none;
+  color: var(--txt);
+  padding: 9px 2px;
+  cursor: pointer;
+}
+@media (max-width: 940px) {
+  .footColumns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 38px 0;
+  }
+  .footBrand {
+    grid-column: 1/-1;
+  }
+  .footBrand p {
+    max-width: 52ch;
+  }
+}
+@media (max-width: 630px) {
+  .footColumns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+  }
+  .footColumns nav:last-child {
+    grid-column: 1/-1;
+  }
+  .footColumns nav a {
+    min-height: 38px;
+  }
+  .footColumns h2 {
+    margin-bottom: 4px;
+  }
+  .footColumns nav {
+    gap: 1px;
+  }
+  .footBase {
+    font-size: 12px;
+  }
+  .footBase > div {
+    gap: 5px;
+  }
+}

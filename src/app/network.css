@@ -1,0 +1,468 @@
+body {
+  font-family: "Geist Variable", "Inter Variable", Arial, sans-serif;
+  letter-spacing: -0.012em;
+}
+body svg.lucide {
+  stroke-width: 1.7;
+}
+header .logo,
+footer .logo {
+  font-weight: 680;
+  letter-spacing: -0.055em;
+}
+header nav.wide {
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+header .btn.primary,
+.mast .btn.primary {
+  background: var(--txt);
+  color: var(--base);
+  border: 1px solid transparent;
+}
+header .btn.primary:hover,
+.mast .btn.primary:hover {
+  background: var(--violet);
+  color: var(--base);
+}
+.front .stage {
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.front .mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(375px, 0.91fr);
+  align-items: center;
+  gap: 6%;
+  padding-block: clamp(76px, 7.5vw, 136px);
+}
+.front .lead {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0;
+}
+.front .lead .exploreTitle {
+  font-family: "Geist Variable", Arial, sans-serif;
+  font-size: clamp(53px, 5.2vw, 75px);
+  letter-spacing: -0.068em;
+  font-weight: 590;
+  line-height: 1.025;
+  margin: 26px 0;
+}
+.front .lead .exploreTitle span {
+  color: var(--violet);
+}
+.front .lead p {
+  width: 94%;
+  max-width: 465px;
+  font:
+    400 clamp(16px, 1.26vw, 19px)/1.58 "Inter Variable",
+    sans-serif;
+  color: var(--muted);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.lead > .row:last-child {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+.front .primary.btn {
+  min-height: 49px;
+  gap: 18px;
+  font-size: 15px;
+}
+.front .platforms {
+  font-size: 15px;
+  font-weight: 600;
+}
+.front .platforms span {
+  margin: 0 8px;
+  height: 16px;
+}
+.front .plain {
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  gap: 8px;
+  font-weight: 560;
+}
+.instrument {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+.instrument .air {
+  position: absolute;
+  z-index: -1;
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 0.95;
+  opacity: 0.52;
+  width: 195%;
+  height: 148%;
+  left: -48%;
+  top: -24%;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 2%,
+    black 35%,
+    black 85%,
+    transparent
+  );
+}
+.finder {
+  margin-left: auto;
+  max-width: 455px;
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--txt) 18%, var(--panel));
+  border-radius: 16px;
+  box-shadow:
+    0 14px 50px #0002,
+    0 2px 4px #0001;
+  overflow: hidden;
+}
+.finderTabs,
+.platformPick {
+  display: flex;
+  align-items: center;
+}
+.finderTabs {
+  border-bottom: 1px solid var(--line);
+}
+.finderTabs button {
+  flex: 1;
+  padding: 19px 2px;
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 520;
+  border-bottom: 2px solid transparent;
+}
+.finderTabs button[aria-pressed="true"] {
+  border-color: var(--violet);
+  color: var(--txt);
+}
+.finderTabs button[aria-pressed="true"] svg {
+  color: var(--violet);
+}
+.finderMain {
+  padding: 26px 28px 28px;
+}
+.finder fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.finder legend,
+.finder label {
+  padding: 0;
+  font-weight: 530;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.finder legend {
+  margin-bottom: 9px;
+}
+.platformPick {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--base);
+  padding: 4px;
+  gap: 4px;
+}
+.platformPick button {
+  border-radius: 5px;
+  padding: 9px 2px;
+  flex: 1;
+  font-size: 14px;
+  font-weight: 540;
+  color: var(--muted);
+  gap: 7px;
+}
+.platformPick button[aria-pressed="true"] {
+  background: var(--line);
+  color: var(--txt);
+  box-shadow: 0 1px 3px #0001;
+}
+.platformPick svg {
+  width: 16px;
+  height: 16px;
+}
+.finder form {
+  margin-top: 21px;
+  display: grid;
+  gap: 22px;
+}
+.finder .inside {
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  padding-inline: 13px;
+  font-weight: 410;
+  color: var(--muted);
+}
+.inside svg {
+  margin-right: 10px;
+}
+.finder .inside input {
+  padding: 13px 0;
+  border: none;
+  background: transparent;
+  color: var(--txt);
+  outline: none;
+}
+.inside:focus-within {
+  outline: 2px solid var(--violet);
+}
+.finderOptions {
+  display: flex;
+  gap: 10px 22px;
+  flex-wrap: wrap;
+}
+.finder .check {
+  font-size: 14px;
+  font-weight: 430;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+}
+.finder .check input {
+  position: absolute;
+  opacity: 0;
+}
+.finder .check span {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--muted);
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+.finder .check svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0;
+  stroke-width: 2.8;
+}
+.finder .check input:checked + span {
+  background: var(--violet);
+  color: var(--base);
+  border-color: transparent;
+}
+.finder .check input:checked + span svg {
+  opacity: 1;
+}
+.finder .check input:focus-visible + span {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+.mast .finder .primary {
+  background: #c4afff;
+  color: #201635;
+  padding: 12px 17px;
+  justify-content: space-between;
+}
+.mast .finder .primary:hover {
+  background: #d6c7ff;
+  color: #201635;
+}
+[data-theme="light"] .mast .finder .primary {
+  background: #6541cc;
+  color: #fff;
+}
+.front .guide,
+.front .endpaper,
+.answers {
+  padding-block: clamp(54px, 5.65vw, 90px);
+}
+.front :is(.guide, .endpaper, .answers) h2 {
+  font-weight: 550;
+  font-size: clamp(33px, 3vw, 45px);
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+.front .chapters {
+  gap: 3%;
+}
+.front .chapters article {
+  padding-top: 23px;
+}
+.front .chapters h3 {
+  display: block;
+  margin: 22px 0 10px;
+  font-size: 23px;
+  letter-spacing: -0.035em;
+  font-weight: 575;
+}
+.stepMark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.stepMark svg {
+  color: var(--violet);
+  width: 26px;
+  height: 26px;
+}
+.stepMark span {
+  font:
+    500 13px ui-monospace,
+    Consolas,
+    monospace;
+  color: var(--muted);
+}
+.front .chapters p,
+.front #about p,
+.answers p {
+  font:
+    400 15px/1.72 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  max-width: 54ch;
+}
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+}
+.answers details {
+  border-bottom: 1px solid var(--line);
+  padding-block: 19px;
+}
+.answers details:first-child {
+  padding-top: 0;
+}
+.answers summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: 18px;
+  font-weight: 520;
+  letter-spacing: -0.02em;
+}
+.answers summary:after {
+  content: "+";
+  font-size: 23px;
+  font-weight: 350;
+  color: var(--muted);
+}
+.answers details[open] summary:after {
+  content: "−";
+}
+.answers p {
+  margin-top: 14px;
+}
+@media (max-width: 1080px) {
+  .front .mast {
+    gap: 4%;
+    grid-template-columns: minmax(0, 1.2fr) minmax(335px, 1fr);
+  }
+  .front .lead .exploreTitle {
+    font-size: 5.25vw;
+  }
+  .finderMain {
+    padding: 20px;
+  }
+  .finder .check {
+    font-size: 13px;
+  }
+  .lead > .row:last-child {
+    gap: 16px;
+  }
+}
+@media (max-width: 820px) {
+  .front .mast {
+    grid-template-columns: 1fr;
+    gap: 46px;
+    max-width: 610px;
+    padding-block: 55px;
+  }
+  .front .lead .exploreTitle {
+    font-size: clamp(38px, 10.1vw, 70px);
+    margin: 22px 0;
+  }
+  .front .lead p {
+    width: 100%;
+  }
+  .front .finder {
+    max-width: none;
+  }
+  .instrument .air {
+    height: 123%;
+    top: -10%;
+  }
+  .front .guideHead {
+    gap: 16px;
+  }
+  .front .chapters {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .front .chapters h3 {
+    margin: 14px 0 5px;
+  }
+  .answers,
+  .front .endpaper {
+    grid-template-columns: 1fr;
+  }
+  .front .endpaper details {
+    grid-column: auto;
+  }
+  .front .lead > .row:last-child {
+    margin-top: 24px;
+  }
+  .front .lead .btn,
+  .front .plain {
+    font-size: 14px;
+    gap: 9px;
+  }
+  .front .lead .btn {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 410px) {
+  .finderMain {
+    padding: 18px 15px;
+  }
+  .finderOptions {
+    gap: 12px;
+  }
+  .front .finderTabs button {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .front .lead .exploreTitle {
+    font-size: 10.1vw;
+  }
+  .front .lead p {
+    font-size: 15px;
+  }
+  .front .lead .btn,
+  .front .plain {
+    font-size: 13px;
+  }
+  .front .lead > .row:last-child {
+    gap: 14px;
+  }
+  .front .platformPick button {
+    font-size: 13px;
+  }
+}
+.finderTabs > a.row {
+  flex: 1;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.finderTabs > a.row:hover {
+  color: var(--txt);
+}
